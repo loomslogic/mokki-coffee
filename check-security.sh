@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Simple safety scan for the Coffee Break site. Exit code 1 if something suspicious is found.
+# Simple safety scan for the Mökki Cafe site. Exit code 1 if something suspicious is found.
 cd "$(dirname "$0")/.." || exit 1
 ALLOWED='cdn\.jsdelivr\.net|fonts\.googleapis\.com|fonts\.gstatic\.com|www\.google\.com|maps\.app\.goo\.gl|[a-z0-9]+\.supabase\.co|www\.w3\.org|github\.com|example\.com'
 bad=0

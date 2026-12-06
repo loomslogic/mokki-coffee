@@ -3,15 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#be323d" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c0a0d" media="(prefers-color-scheme: dark)">
 <meta name="robots" content="noindex">
-<title>Staff · Coffee Break</title>
-<link rel="icon" type="image/png" href="lazy-cup-favicon.png">
+<title>Staff · Mökki Cafe</title>
+<link rel="icon" type="image/png" href="mokki-favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&display=swap">
-<link rel="stylesheet" href="styles.css?v=43">
+<link rel="stylesheet" href="styles.css?v=44">
+<style id="admin-v50">
+.aboard{display:grid;grid-template-columns:repeat(4,minmax(250px,1fr));gap:12px;overflow-x:auto;align-items:start;padding-bottom:6px}
+.acol h4{margin:4px 0 8px;display:flex;align-items:center;gap:8px}
+#oview{margin-bottom:8px}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}
+.dcard{background:var(--surface,#fff);border:1px solid var(--line,#ecd8cb);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:2px}
+.dcard small{color:var(--muted,#7d6664)}.dcard b{font-size:1.4rem}.dcard span{font-size:.8rem;color:var(--muted,#7d6664)}
+.dbars{display:flex;gap:8px;align-items:flex-end;height:96px}
+.dbars div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px}
+.dbars i{display:block;width:100%;background:#be323d;border-radius:6px 6px 2px 2px}.dbars small{font-size:.7rem;opacity:.7}
+.dtable{width:100%;border-collapse:collapse;margin-top:10px;font-size:.9rem}.dtable td,.dtable th{padding:6px 0;border-bottom:1px solid rgba(128,128,128,.25);text-align:left}.dtable td:last-child,.dtable th:last-child{text-align:right}
+</style>
 </head>
 <body class="orderpage">
 <div class="top slim"><div class="wrap">
-<header><a class="brand" href="index.html"><img src="lazy-cup-logo.png" alt="Coffee Break logo"><span class="logo">Coffee Break</span></a><nav id="signedIn" hidden><button class="olink" id="signOut">Sign out</button></nav></header>
+<header><a class="brand" href="index.html"><img src="mokki-logo.png" alt="Mökki Cafe logo"><span class="logo">Mökki Cafe</span></a><nav id="signedIn" hidden><button class="olink" id="signOut">Sign out</button></nav></header>
 <div class="ohero"><div class="eyebrow">Staff area</div><h1>Admin</h1></div>
 </div></div>
 
@@ -27,18 +41,26 @@
 </div>
 
 <div id="panel" hidden>
-  <div class="chips" id="tabs"><button class="chip on" data-t="orders">Orders <span id="badge"></span></button><button class="chip" data-t="store">Store &amp; payments</button><button class="chip" data-t="menu">Menu items</button><button class="chip" data-t="account">Account</button></div>
+  <div class="chips" id="tabs"><button class="chip on" data-t="orders">Orders <span id="badge"></span></button><button class="chip" data-t="dash">Dashboard</button><button class="chip" data-t="store">Store &amp; payments</button><button class="chip" data-t="menu">Menu items</button><button class="chip" data-t="account">Account</button></div>
 
   <div class="atab" id="t-orders">
+    <div class="seg" id="oview"><button class="on" data-v="list">List</button><button data-v="board">Board</button></div>
     <div class="seg" id="ofilter"><button class="on" data-f="active">Active</button><button data-f="all">All</button></div>
     <div id="orders"></div>
   </div>
+
+  <div class="atab" id="t-dash" hidden><div id="dash"></div></div>
 
   <div class="atab" id="t-store" hidden>
     <div class="card oform"><h3>Store status</h3><div class="hint">Turning the store off blocks all new orders immediately.</div>
       <div class="seg" id="openSeg"><button data-v="1">Open</button><button data-v="0">Closed</button></div>
       <label>Message shown to customers<input id="sMsg" maxlength="140" placeholder="e.g. We’re closed due to flood"></label>
       <div class="lbl">Reopens at (optional)</div><div class="quick" data-for="store"></div><div class="hint" id="sWhen"></div>
+    </div>
+    <div class="card oform"><h3>Dine in availability</h3><div class="hint">Pickup stays available either way. This only controls Dine in.</div>
+      <div class="seg" id="dineSeg"><button data-v="1">Available</button><button data-v="0">Not available</button></div>
+      <label>Reason shown to customers<input id="dReason" maxlength="140" placeholder="e.g. Peak hours"></label>
+      <div class="lbl">Available again at (optional)</div><div class="quick" data-for="dine"></div><div class="hint" id="dWhen"></div>
     </div>
     <div class="card oform"><h3>Delivery</h3><div class="hint">Turn delivery on or off for customers. Delivery orders are paid online (GCash or Maya). Riders open <a href="rider.html">rider.html</a> and sign in with a staff account.</div>
       <div class="seg" id="delSeg"><button data-v="1">Available</button><button data-v="0">Not available</button></div>
@@ -98,8 +120,8 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.109.0/dist/umd/supabase.min.js"></script>
 <script src="config.js"></script>
 <script src="menu.js?v=17"></script>
-<script src="shop.js?v=19"></script>
-<script src="admin.js?v=19"></script>
+<script src="shop.js?v=51"></script>
+<script src="admin.js?v=52"></script>
 <script>if(!window.__adminLoaded)document.getElementById("notice").innerHTML='<div class="notice warn">admin.js did not load. Upload admin.js to the same folder as admin.html, then reload.<br><small>Details: '+((window.__errs||[]).join(" · ")||"no error reported (the file may be missing or empty)")+'</small></div>'</script>
 </body>
 </html>

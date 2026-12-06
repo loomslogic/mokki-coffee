@@ -1,4 +1,4 @@
--- Coffee Break: delivery (customer address + GPS pin, and the rider page)
+-- Mökki Cafe: delivery (customer address + GPS pin, and the rider page)
 -- Run this ONCE in Supabase > SQL Editor > New query > Run.
 -- It is safe to run again: every step checks first.
 --

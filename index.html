@@ -3,26 +3,42 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Coffee Break · Negros Oriental</title>
-<meta name="description" content="Coffee Break, Cafe by CWH, Dumaguete City, Negros Oriental.">
-<link rel="icon" type="image/png" href="lazy-cup-favicon.png">
-<link rel="apple-touch-icon" href="lazy-cup-favicon.png">
+<meta name="theme-color" content="#be323d" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c0a0d" media="(prefers-color-scheme: dark)">
+<title>Mökki Cafe · Dauin, Negros Oriental</title>
+<meta name="description" content="Mökki Cafe in Dauin, Negros Oriental. From cold drinks to warm food. Quality coffee, tasty meals.">
+<link rel="icon" type="image/png" href="mokki-favicon.png">
+<link rel="apple-touch-icon" href="mokki-favicon.png">
 <script>document.documentElement.classList.add("js")</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&display=swap">
-<link rel="stylesheet" href="styles.css?v=43">
-
+<link rel="stylesheet" href="styles.css?v=44">
+<style id="mobile-hero-fix">
+@media(max-width:760px){
+  .homepage .top{background:linear-gradient(180deg,rgba(38,6,12,.1) 0,rgba(38,6,12,.35) 30%,rgba(38,6,12,.88) 62%,#1c0a0d 90%),url(hero-mobile-v2.jpg?v=2) 50% 0/cover no-repeat,#1c0a0d}
+  /* less empty photo above the text, bigger text */
+  .homepage .hero{padding:clamp(120px,40vw,300px) 0 90px}
+  .homepage .hero .eyebrow{font-size:.95rem;letter-spacing:.14em}
+  .homepage .hero h1{font-size:clamp(2.6rem,10.5vw,4.4rem);line-height:1.05;margin:14px 0 16px}
+  .homepage .hero p{font-size:clamp(1.15rem,4.4vw,1.6rem);line-height:1.5}
+  .homepage .hero .btns{margin-top:28px;gap:12px}
+  .homepage .hero .btns .btn{padding:17px 12px;font-size:clamp(1.05rem,3.8vw,1.35rem)}
+  .homepage .hero .btns .btn svg{width:26px;height:26px}
+  .homepage .herochips{gap:10px;margin-top:20px}
+  .homepage .hchip{font-size:clamp(.9rem,3.2vw,1.1rem);padding:12px 10px;white-space:normal}
+}
+</style>
 
 </head>
 <body class="homepage">
 <div class="top"><div class="wrap">
-<header><a class="brand" href="#"><img src="lazy-cup-logo.png" alt="Coffee Break logo"><span class="logo">Coffee Break</span></a><nav><a href="#visit">Visit</a><a href="order.html">Order</a><a href="#contact">Contact</a></nav></header>
+<header><a class="brand" href="#"><img src="mokki-logo.png" alt="Mökki Cafe logo"><span class="logo">Mökki Cafe</span></a><nav><a href="#visit">Visit</a><a href="order.html">Order</a><a href="#contact">Contact</a></nav></header>
 <div class="hero">
 <div class="hero-text">
-<div class="eyebrow">Dumaguete City, Negros Oriental</div>
-<h1>Good coffee, brighter days.</h1>
-<p>Cafe by CWH. Coffee and good company.</p>
+<div class="eyebrow">Dauin, Negros Oriental</div>
+<h1>From cold drinks to warm food.</h1>
+<p>We make great things affordable.</p>
 <div class="btns"><a class="btn primary" href="order.html"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v2M14 2v2M6 2v2"/><path d="M16 8h1a4 4 0 0 1 0 8h-1"/><path d="M4 8h12v9a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4Z"/></svg>View menu</a><a class="btn" href="#visit"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Find us</a></div>
-<div class="herochips"><span class="hchip" id="openChip"><i class="dot"></i><span>Open daily · 8 AM – 9 PM</span></span><span class="hchip">Pickup &amp; delivery</span><span class="hchip">GCash · Maya · Cash</span></div>
+<div class="herochips"><span class="hchip" id="openChip"><i class="dot"></i><span>Open daily · 8 AM – 9 PM</span></span><span class="hchip">Pickup, dine in &amp; delivery</span><span class="hchip">GCash · Maya · Cash</span></div>
 </div>
 </div>
 </div></div>
@@ -30,15 +46,15 @@
 <div class="perks">
 <div class="perk reveal"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg></span><div><b>Skip the line</b><span>Order ahead, pick up when it’s ready.</span></div></div>
 <div class="perk reveal"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18M16 15h2"/></svg></span><div><b>Easy payment</b><span>GCash, Maya or pay at the counter.</span></div></div>
-<div class="perk reveal"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v2M14 2v2M6 2v2"/><path d="M16 8h1a4 4 0 0 1 0 8h-1"/><path d="M4 8h12v9a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4Z"/></svg></span><div><b>Pickup or delivery</b><span>Grab and go, or we’ll bring it to you.</span></div></div>
+<div class="perk reveal"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v2M14 2v2M6 2v2"/><path d="M16 8h1a4 4 0 0 1 0 8h-1"/><path d="M4 8h12v9a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4Z"/></svg></span><div><b>Pickup, dine in or delivery</b><span>Grab and go, stay a while, or we bring it to you.</span></div></div>
 </div>
 
 <section id="how">
 <div class="kicker">Ordering made easy</div>
-<h2>Three steps to your cup</h2>
+<h2>Three steps to your order</h2>
 <p class="sub">No waiting in line. Order from your phone.</p>
 <div class="how3">
-<div class="step3 reveal"><span class="num">1</span><h4>Pick your drinks</h4><p>Browse the full menu and add your favorites to the cart.</p></div>
+<div class="step3 reveal"><span class="num">1</span><h4>Pick your order</h4><p>Browse the full menu and add your favorites to the cart.</p></div>
 <div class="step3 reveal"><span class="num">2</span><h4>Pay your way</h4><p>Send via GCash or Maya, or just pay at the counter.</p></div>
 <div class="step3 reveal"><span class="num">3</span><h4>Pick up or get it delivered</h4><p>We’ll have it ready when you arrive, or send a rider to your door. Keep your reference number.</p></div>
 </div>
@@ -48,16 +64,16 @@
 <section id="favs" hidden>
 <div class="kicker">Loved by our customers</div>
 <h2>Customer favorites</h2>
-<p class="sub">Our most-ordered drinks right now. Tap one to order.</p>
+<p class="sub">Our most-ordered picks right now. Tap one to order.</p>
 <div class="favs" id="favList"></div>
 </section>
 
 <section id="visit">
 <div class="kicker">Come say hi</div>
 <h2>Visit us</h2>
-<p class="sub">Drop by for a cup.</p>
+<p class="sub">Drop by for a cup or a bite.</p>
 <div class="contact">
-<div class="card reveal"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><h4>Address</h4><p>Dumaguete City<br>Negros Oriental</p><a class="link" href="https://maps.app.goo.gl/xetY3AefvEkVPY3c9?g_st=ac" target="_blank" rel="noopener">Get directions<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div>
+<div class="card reveal"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><h4>Address</h4><p>Dauin<br>Negros Oriental 6218</p><a class="link" href="https://maps.app.goo.gl/j5sMmdb8PDCkDWEU9" target="_blank" rel="noopener">Get directions<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div>
 <div class="card reveal"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span><h4>Hours</h4><p>Daily · 8:00 AM – 9:00 PM</p><span class="openbadge" id="openBadge"><i class="dot"></i><span>Checking…</span></span></div>
 </div>
 </section>
@@ -73,15 +89,15 @@
 <p class="note">Phone, email and hours above are placeholders. Replace them with the shop’s real details.</p>
 </section>
 <div class="ctaband reveal">
-<div><h3>Hungry yet?</h3><p>Order ahead and your coffee will be ready when you walk in.</p></div>
+<div><h3>Hungry yet?</h3><p>Order ahead and it will be ready when you walk in.</p></div>
 <a class="btn primary big" href="order.html">Order now<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
 </div>
 </div>
-<footer><div class="wrap foot"><span>© 2026 Coffee Break</span><span>Dumaguete City, Negros Oriental</span></div></footer>
+<footer><div class="wrap foot"><span>© 2026 Mökki Cafe</span><span>Dauin, Negros Oriental</span></div></footer>
 <a class="fab" id="fab" href="order.html">Order now <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.109.0/dist/umd/supabase.min.js"></script>
 <script src="config.js"></script>
-<script src="shop.js?v=19"></script>
+<script src="shop.js?v=51"></script>
 <script>
 (function(){
   /* open / closed status (shop hours: edit OPEN and CLOSE if they change) */

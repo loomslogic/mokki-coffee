@@ -3,15 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#be323d" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c0a0d" media="(prefers-color-scheme: dark)">
 <meta name="robots" content="noindex">
-<title>Rider · Coffee Break</title>
-<link rel="icon" type="image/png" href="lazy-cup-favicon.png">
+<title>Rider · Mökki Cafe</title>
+<link rel="icon" type="image/png" href="mokki-favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&display=swap">
-<link rel="stylesheet" href="styles.css?v=43">
+<link rel="stylesheet" href="styles.css?v=44">
 </head>
 <body class="orderpage">
 <div class="top slim"><div class="wrap">
-<header><a class="brand" href="index.html"><img src="lazy-cup-logo.png" alt="Coffee Break logo"><span class="logo">Coffee Break</span></a><nav id="signedIn" hidden><button class="olink" id="signOut">Sign out</button></nav></header>
+<header><a class="brand" href="index.html"><img src="mokki-logo.png" alt="Mökki Cafe logo"><span class="logo">Mökki Cafe</span></a><nav id="signedIn" hidden><button class="olink" id="signOut">Sign out</button></nav></header>
 <div class="ohero"><div class="eyebrow">Rider</div><h1>Deliveries</h1></div>
 </div></div>
 
@@ -35,10 +37,20 @@
 </div>
 </div>
 
+<div class="sheet" id="pod" hidden><div class="sheetbg" data-close="1"></div><div class="sheetbox"><button class="sx" data-close="1" aria-label="Close">×</button><div class="sbody">
+  <h3>Proof of delivery</h3><div class="hint" id="podFor"></div>
+  <label>Photo of the delivered order *<input type="file" id="podFile" accept="image/*" capture="environment"></label>
+  <div class="hint">Take a clear photo of the order at the customer’s door or hand-over. Please avoid showing faces.</div>
+  <img id="podPrev" alt="" hidden>
+  <label>Received by (optional)<input id="podBy" maxlength="60" placeholder="e.g. Maria, or guard"></label>
+  <div class="err" id="podErr"></div>
+  <button class="obtn big" id="podOk" disabled>Confirm delivered ✓</button>
+</div></div></div>
+
 <script>window.__errs=[];window.addEventListener('error',function(e){var t=e.target;__errs.push(t&&t.tagName==='SCRIPT'?'Could not load '+(t.getAttribute('src')||'a script'):(e.message||'Error')+(e.filename?' ('+String(e.filename).split('/').pop().split('?')[0]+', line '+e.lineno+')':''))},true)</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.109.0/dist/umd/supabase.min.js"></script>
 <script src="config.js"></script>
-<script src="shop.js?v=19"></script>
+<script src="shop.js?v=51"></script>
 <script src="rider.js?v=1"></script>
 <script>if(!window.__riderLoaded)document.getElementById("notice").innerHTML='<div class="notice warn">rider.js did not load. Upload rider.js to the same folder as rider.html, then reload.<br><small>Details: '+((window.__errs||[]).join(" · ")||"no error reported (the file may be missing or empty)")+'</small></div>'</script>
 </body>

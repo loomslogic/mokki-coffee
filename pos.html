@@ -3,14 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Coffee Break POS</title>
-<link rel="icon" href="lazy-cup-logo.png">
-<link rel="stylesheet" href="pos.css?v=41">
+<meta name="theme-color" content="#be323d" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c0a0d" media="(prefers-color-scheme: dark)">
+<title>Mökki Cafe POS</title>
+<link rel="icon" href="mokki-logo.png">
+<link rel="stylesheet" href="pos.css?v=51">
 </head>
 <body>
 <header>
-  <div class="brand"><img src="lazy-cup-logo.png" alt=""><b>Coffee Break POS</b></div>
-  <div class="hbtns"><button id="btnReport">Sales report</button></div>
+  <div class="brand"><img src="mokki-logo.png" alt=""><b>Mökki Cafe POS</b></div>
+  <div class="hbtns">
+    <button id="btnBoard">Orders <span id="boardBadge" class="badge" hidden></span></button>
+    <button id="btnHistory">History</button>
+    <button id="btnReport">Sales</button>
+  </div>
 </header>
 <main>
   <section class="left">
@@ -20,8 +26,21 @@
   </section>
   <aside class="cart">
     <div class="row between"><h2>Order <span id="orderNo"></span></h2><button id="btnClear" class="ghost">Clear</button></div>
+    <div class="seg" id="type"><button class="on">Dine-in</button><button>Takeout</button></div>
+    <input id="note" class="field" type="text" maxlength="40" placeholder="Customer name / note (optional)" autocomplete="off">
     <div id="lines" class="lines"></div>
-    <div class="total row between"><span>Total</span><b id="total">₱0</b></div>
+    <div class="seg small" id="disc">
+      <button class="on" data-d="none">No discount</button><button data-d="p10">10%</button><button data-d="p20">Senior / PWD 20%</button><button data-d="custom">Custom</button>
+    </div>
+    <div id="customRow" class="row" hidden>
+      <select id="customType" class="field"><option value="amt">₱ off</option><option value="pct">% off</option></select>
+      <input id="customVal" class="field" type="number" inputmode="decimal" min="0" placeholder="0">
+    </div>
+    <div class="sums">
+      <div class="row between"><span>Subtotal</span><span id="subtotal">₱0</span></div>
+      <div class="row between" id="discRow" hidden><span id="discLabel">Discount</span><span id="discAmt">−₱0</span></div>
+      <div class="total row between"><span>Total</span><b id="total">₱0</b></div>
+    </div>
     <div class="seg" id="pay"><button class="on">Cash</button><button>GCash</button><button>Card</button></div>
     <div id="cashBox"><label>Cash received<input id="cash" type="number" inputmode="decimal" min="0" placeholder="0"></label>
       <div class="quick" id="quick"></div>
@@ -30,10 +49,14 @@
   </aside>
 </main>
 
-<dialog id="dSize"><h3 id="sizeName"></h3><div id="sizeBtns" class="sizeBtns"></div><button class="ghost" data-close>Cancel</button></dialog>
-<dialog id="dReceipt"><div id="receipt" class="receipt"></div><div class="row"><button class="primary" id="btnPrint">Print</button><button class="ghost" data-close>New order</button></div></dialog>
+<dialog id="dOpt"><div id="optBox"></div></dialog>
+<dialog id="dReceipt"><div id="receipt" class="receipt"></div><div class="row"><button class="primary" id="btnPrint">Print</button><button class="ghost" data-close>Close</button></div></dialog>
 <dialog id="dReport"><div id="report"></div><div class="row"><button id="btnCsv">Export CSV</button><button class="danger" id="btnWipe">Delete all sales</button><button class="ghost" data-close>Close</button></div></dialog>
+<dialog id="dBoard" class="wide"><div class="row between"><h3>Orders</h3><button class="ghost" data-close>Close</button></div><div id="board" class="board"></div></dialog>
+<dialog id="dHistory" class="wide"><div class="row between"><h3>Order history</h3><button class="ghost" data-close>Close</button></div>
+  <div class="row"><label class="inl">Date <input id="histDate" type="date" class="field"></label></div><div id="history"></div></dialog>
 <script src="menu.js"></script>
-<script src="pos.js?v=19"></script>
+<script src="modifiers.js"></script>
+<script src="pos.js?v=51"></script>
 </body>
 </html>

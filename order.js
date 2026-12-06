@@ -47,7 +47,7 @@ function renderRail(){
 function ctl(i){
   if(i.status==='soldout')return '<span class="sotag">Sold out</span>';
   if(!canOrder)return '';
-  var q=qtyOf(i),multi=i.p.length>1,k=esc(i.key);
+  var q=qtyOf(i),multi=i.p.length>1||BC.hasMods(i),k=esc(i.key);
   if(!q)return '<button type="button" class="plus" data-a="add" data-k="'+k+'" aria-label="Add '+esc(i.n)+'">'+ICON.plus+'</button>';
   if(multi)return '<span class="badge">'+q+'</span><button type="button" class="plus" data-a="add" data-k="'+k+'" aria-label="Add more">'+ICON.plus+'</button>';
   return '<div class="qpill"><button type="button" data-a="dec" data-k="'+k+'" aria-label="Remove one">'+ICON.minus+'</button><b>'+q+'</b><button type="button" data-a="inc" data-k="'+k+'" aria-label="Add one">'+ICON.plus+'</button></div>';
@@ -86,7 +86,7 @@ $('#menuRoot').addEventListener('click',function(e){
   var a=e.target.closest('[data-a]');
   if(a){
     var k=a.getAttribute('data-k'),it=BC.state.idx[k];if(!it)return;
-    if(a.dataset.a==='add'){if(it.p.length>1)openSheet(k);else BC.qty(k+'#0',1)}
+    if(a.dataset.a==='add'){if(it.p.length>1||BC.hasMods(it))openSheet(k);else BC.qty(k+'#0',1)}
     else if(a.dataset.a==='inc')BC.qty(k+'#0',1);else if(a.dataset.a==='dec')BC.qty(k+'#0',-1);
     return;
   }
@@ -94,23 +94,30 @@ $('#menuRoot').addEventListener('click',function(e){
 });
 
 /* ---------- item sheet ---------- */
-var sk=null,ss=0,sq=1;
-function openSheet(k){sk=k;ss=0;sq=1;paintSheet();$('#sheet').hidden=false;document.body.style.overflow='hidden'}
+var sk=null,ss=0,sq=1,so_={};
+function openSheet(k){sk=k;ss=0;sq=1;so_=BC.hasMods(BC.state.idx[k])?MODS.defaults(BC.state.idx[k].c):{};paintSheet();$('#sheet').hidden=false;document.body.style.overflow='hidden'}
 function closeSheet(){$('#sheet').hidden=true;document.body.style.overflow=''}
 function paintSheet(){
   var it=BC.state.idx[sk];if(!it)return;
   var multi=it.p.length>1,so=it.status==='soldout',can=canOrder&&!so;
   var opts=multi?'<div class="opts">'+it.p.map(function(p,s){return '<button type="button" data-sz="'+s+'" class="'+(s===ss?'on':'')+'"><span>'+esc((it.z&&it.z[s])||(s?'22oz':'16oz'))+'</span><b>'+peso(p)+'</b></button>'}).join('')+'</div>':'';
+  var grp=BC.hasMods(it)?MODS.forCat(it.c).map(function(g){
+    return '<div class="ogrp"><div class="olbl">'+esc(g.name)+(g.multi?' <span class="hint">(pick any)</span>':'')+'</div><div class="opts">'+g.options.map(function(op){
+      var on=g.multi?(so_[g.id]||[]).indexOf(op.id)>-1:so_[g.id]===op.id;
+      return '<button type="button" data-g="'+esc(g.id)+'" data-o="'+esc(op.id)+'" class="'+(on?'on':'')+'"><span>'+esc(op.n)+'</span>'+(op.p?'<b>+'+peso(op.p)+'</b>':'')+'</button>'}).join('')+'</div></div>'}).join(''):'';
+  var unit=it.p[ss]+BC.extra(it,so_);
   $('#sheetBox').innerHTML='<button class="sx" data-close="1" aria-label="Close">×</button>'+
     (it.img?'<img class="simg" src="'+esc(it.img)+'" alt="'+esc(it.n)+'">':'<div class="simg noimg"><span>'+initial(it.n)+'</span></div>')+
-    '<div class="sbody"><h3>'+esc(it.n)+'</h3>'+soldHtml(BC.soldOf(it.n),true)+(it.d?'<p class="hint">'+esc(it.d)+'</p>':'')+opts+
-    (can?'<div class="srow"><div class="qty big"><button type="button" data-sq="-1" aria-label="Less">'+ICON.minus+'</button><b>'+sq+'</b><button type="button" data-sq="1" aria-label="More">'+ICON.plus+'</button></div><button type="button" class="obtn" id="sAdd">Add to cart · '+peso(it.p[ss]*sq)+'</button></div>':'<p class="hint">'+(so?'This item is sold out right now.':'Ordering isn’t available right now.')+'</p>')+'</div>';
+    '<div class="sbody"><h3>'+esc(it.n)+'</h3>'+soldHtml(BC.soldOf(it.n),true)+(it.d?'<p class="hint">'+esc(it.d)+'</p>':'')+opts+grp+
+    (can?'<div class="srow"><div class="qty big"><button type="button" data-sq="-1" aria-label="Less">'+ICON.minus+'</button><b>'+sq+'</b><button type="button" data-sq="1" aria-label="More">'+ICON.plus+'</button></div><button type="button" class="obtn" id="sAdd">Add to cart · '+peso(unit*sq)+'</button></div>':'<p class="hint">'+(so?'This item is sold out right now.':'Ordering isn’t available right now.')+'</p>')+'</div>';
 }
 $('#sheet').addEventListener('click',function(e){
   if(e.target.closest('[data-close]')){closeSheet();return}
   var z=e.target.closest('[data-sz]');if(z){ss=+z.dataset.sz;paintSheet();return}
+  var og=e.target.closest('[data-g]');
+  if(og){var g=MODS.groups.filter(function(x){return x.id===og.dataset.g})[0];if(g){if(g.multi){var a=so_[g.id]||(so_[g.id]=[]),ix=a.indexOf(og.dataset.o);ix>-1?a.splice(ix,1):a.push(og.dataset.o)}else so_[g.id]=og.dataset.o;paintSheet()}return}
   var q=e.target.closest('[data-sq]');if(q){sq=Math.max(1,Math.min(20,sq+(+q.dataset.sq)));paintSheet();return}
-  if(e.target.closest('#sAdd')){BC.qty(sk+'#'+ss,sq);closeSheet()}
+  if(e.target.closest('#sAdd')){var sg=BC.hasMods(BC.state.idx[sk])?BC.sig(so_):'';BC.qty(sk+'#'+ss+(sg?'~'+sg:''),sq);closeSheet()}
 });
 
 /* ---------- cart ---------- */
@@ -121,7 +128,7 @@ function renderReview(){
   $('#toDetails').disabled=false;
   $('#reviewList').innerHTML=ids.map(function(id){
     var l=S.cart[id],it=S.idx[l.k],lab=it.p.length>1?((it.z&&it.z[l.s])||''):'';
-    return '<div class="cl">'+thumb(it)+'<div class="clb"><b>'+esc(it.n)+'</b><span class="hint">'+(lab?esc(lab)+' · ':'')+peso(it.p[l.s])+' each</span><div class="qty"><button type="button" data-act="d" data-id="'+esc(id)+'" data-d="-1" aria-label="Less">'+ICON.minus+'</button><b>'+l.q+'</b><button type="button" data-act="d" data-id="'+esc(id)+'" data-d="1" aria-label="More">'+ICON.plus+'</button></div></div><span class="qp">'+peso(it.p[l.s]*l.q)+'</span></div>';
+    return '<div class="cl">'+thumb(it)+'<div class="clb"><b>'+esc(it.n)+'</b><span class="hint">'+(lab?esc(lab)+' · ':'')+peso(BC.unit(l,it))+' each</span>'+(BC.optLabels(l,it).length?'<span class="hint">'+esc(BC.optLabels(l,it).join(' · '))+'</span>':'')+'<div class="qty"><button type="button" data-act="d" data-id="'+esc(id)+'" data-d="-1" aria-label="Less">'+ICON.minus+'</button><b>'+l.q+'</b><button type="button" data-act="d" data-id="'+esc(id)+'" data-d="1" aria-label="More">'+ICON.plus+'</button></div></div><span class="qp">'+peso(BC.unit(l,it)*l.q)+'</span></div>';
   }).join('')+'<div class="rtotal"><span>Total</span><span>'+peso(BC.totals().total)+'</span></div>';
 }
 $('#reviewList').addEventListener('click',function(e){if(e.target.id==='backToMenu'){e.preventDefault();go(1)}});
@@ -162,23 +169,28 @@ function paintMethods(){
 $('#paym').addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.disabled)return;payMethod=b.dataset.m;paintMethods()});
 function paintSummary(){
   var S=BC.state,ids=Object.keys(S.cart).filter(function(id){return S.idx[S.cart[id].k]});
-  $('#sumBox').innerHTML=ids.map(function(id){var l=S.cart[id],it=S.idx[l.k],lab=it.p.length>1?((it.z&&it.z[l.s])||''):'';return '<div class="qrow sline"><span>'+l.q+' × '+esc(it.n)+(lab?' <span class="hint">('+esc(lab)+')</span>':'')+'</span><b>'+peso(it.p[l.s]*l.q)+'</b></div>'}).join('')+'<div class="rtotal"><span>Total</span><span>'+peso(BC.totals().total)+'</span></div>';
+  $('#sumBox').innerHTML=ids.map(function(id){var l=S.cart[id],it=S.idx[l.k],lab=it.p.length>1?((it.z&&it.z[l.s])||''):'';return '<div class="qrow sline"><span>'+l.q+' × '+esc(it.n)+(lab?' <span class="hint">('+esc(lab)+')</span>':'')+(BC.optLabels(l,it).length?'<br><span class="hint">'+esc(BC.optLabels(l,it).join(' · '))+'</span>':'')+'</span><b>'+peso(BC.unit(l,it)*l.q)+'</b></div>'}).join('')+'<div class="rtotal"><span>Total</span><span>'+peso(BC.totals().total)+'</span></div>';
 }
 function prepDetails(){
+  var ok=BC.dineOpen(settings);
+  $('[data-t="dine_in"]').disabled=!ok;
+  $('#dineNote').textContent=ok?'':('Dine in isn’t available right now'+(settings&&settings.dine_in_reason?': '+settings.dine_in_reason:'')+(settings&&settings.dine_in_reopen_at?'. Back '+BC.fmtWhen(settings.dine_in_reopen_at):'')+'. Pickup is still open.');
   paintTypes();
+  if(!ok&&orderType==='dine_in')setType('pickup');
   if(orderType==='delivery'&&!deliveryOn())setType('pickup');
   paintMethods();paintSummary();
 }
 function setType(t){
   orderType=t;$$('#typeSeg button').forEach(function(b){b.classList.toggle('on',b.dataset.t===t)});
+  $('#seatsWrap').hidden=t!=='dine_in';
   $('#deliveryWrap').hidden=t!=='delivery';$('#arriveWrap').hidden=t==='delivery';
   $('#fNote').maxLength=t==='delivery'?130:300;
-  $('#consentTxt').textContent=t==='delivery'?'I agree that Coffee Break may use my name, mobile number and delivery address/location to process and deliver this order.':'I agree that Coffee Break may use my name and mobile number to process this order.';
+  $('#consentTxt').textContent=t==='delivery'?'I agree that Mökki Cafe may use my name, mobile number and delivery address/location to process and deliver this order.':'I agree that Mökki Cafe may use my name and mobile number to process this order.';
   paintMethods();
 }
 /* ---------- delivery ---------- */
 function deliveryOn(){var s=settings||{};return !!(deliveryReady&&s.delivery_available!==false&&methods().some(function(x){return x.id!=='cash'}))}
-function paintTypes(){$('[data-t="delivery"]').hidden=!deliveryOn()}
+function paintTypes(){var on=deliveryOn();$('[data-t="delivery"]').hidden=!on;$('#typeSeg').classList.toggle('three',on)}
 /* delivery only shows up once supabase-delivery.sql has been run (the set_delivery function exists) */
 function checkDelivery(){
   return Promise.resolve(sb.rpc('set_delivery',{p_ref:'',p_mobile:'',p_street:'',p_barangay:'',p_city:'',p_postal:''})).then(function(r){return !!r&&!r.error}).catch(function(){return false});
@@ -218,18 +230,20 @@ function persist(){try{localStorage.setItem(STORE_KEY,JSON.stringify(info))}catc
 $('#typeSeg').addEventListener('click',function(e){var b=e.target.closest('button');if(b&&!b.disabled&&!b.hidden)setType(b.dataset.t)});
 paintGeo();
 
-var ERR={STORE_CLOSED:'Sorry, the store just closed. Please try again later.',ITEM_UNAVAILABLE:'An item in your order is no longer available. Please go back and review your cart.',BAD_NAME:'Please enter your full name.',BAD_MOBILE:'Please enter a valid mobile number (09XXXXXXXXX).',BAD_QTY:'Please check the quantities in your cart.',BAD_ITEMS:'Your cart is empty.',BAD_SIZE:'Please review your cart.',BAD_METHOD:'That payment method isn’t available right now. Please choose another.'};
+var ERR={BAD_OPTION:'A drink option in your order is no longer available. Please go back and review your cart.',STORE_CLOSED:'Sorry, the store just closed. Please try again later.',DINE_IN_UNAVAILABLE:'Dine in just became unavailable. Please choose Pickup.',ITEM_UNAVAILABLE:'An item in your order is no longer available. Please go back and review your cart.',BAD_NAME:'Please enter your full name.',BAD_MOBILE:'Please enter a valid mobile number (09XXXXXXXXX).',BAD_QTY:'Please check the quantities in your cart.',BAD_ITEMS:'Your cart is empty.',BAD_SIZE:'Please review your cart.',BAD_METHOD:'That payment method isn’t available right now. Please choose another.'};
 function errText(e){var m=(e&&e.message)||'';
   if(m.indexOf('COUNTER_LIMIT')>-1)return 'Pay at the counter is only for orders up to '+peso(counterRules().max)+'. Please choose GCash or Maya for this order.';
   if(m.indexOf('COUNTER_UNPAID')>-1)return 'You already have an unpaid counter order. Please pay for it at the counter first, or choose GCash or Maya for this one.';
   if(m.indexOf('COUNTER_BLOCKED')>-1)return 'Pay at the counter isn’t available for this number right now because earlier counter orders weren’t paid. Please choose GCash or Maya.';
-  for(var k in ERR){if(m.indexOf(k)>-1)return ERR[k]}if(/place_order/.test(m)&&/function|schema cache/i.test(m))return 'The ordering system needs its database update (supabase-update-v2.sql). Please tell the shop.';return 'Something went wrong. Please check your connection and try again.'}
+  for(var k in ERR){if(m.indexOf(k)>-1)return ERR[k]}if(/place_order_v2/.test(m)&&/function|schema cache/i.test(m))return 'The ordering system needs its database update (supabase-update-v3.sql). Please tell the shop.';if(/place_order/.test(m)&&/function|schema cache/i.test(m))return 'The ordering system needs its database update (supabase-update-v2.sql). Please tell the shop.';return 'Something went wrong. Please check your connection and try again.'}
 
 $('#detailsForm').addEventListener('submit',function(e){
   e.preventDefault();
   var name=$('#fName').value.trim(),mobile=$('#fMobile').value.replace(/\s|-/g,''),err=$('#formErr');err.textContent='';
   if(name.length<2){err.textContent='Please enter your full name.';return}
   if(!/^09\d{9}$/.test(mobile)){err.textContent='Please enter a valid mobile number (09XXXXXXXXX).';return}
+  var seats=parseInt($('#fSeats').value,10);
+  if(orderType==='dine_in'&&!(seats>=1&&seats<=20)){err.textContent='Please enter how many seats you need (1–20).';return}
   var d=null,note=$('#fNote').value.trim(),instr=note;
   if(orderType==='delivery'){
     d=readAddr();
@@ -244,8 +258,8 @@ $('#detailsForm').addEventListener('submit',function(e){
   }
   if(!$('#fConsent').checked){err.textContent='Please tick the box to continue.';return}
   var btn=$('#toPay');btn.disabled=true;btn.textContent='Please wait…';
-  var S=BC.state,items=Object.keys(S.cart).map(function(id){var l=S.cart[id];return {k:l.k,s:l.s,q:l.q}});
-  sb.rpc('place_order',{p_name:name,p_mobile:mobile,p_instructions:instr,p_type:'pickup',p_seats:null,p_arrival:$('#fArrive').value,p_items:items,p_method:payMethod}).then(function(r){
+  var S=BC.state,items=Object.keys(S.cart).map(function(id){var l=S.cart[id];return l.o?{k:l.k,s:l.s,q:l.q,o:l.o}:{k:l.k,s:l.s,q:l.q}});
+  sb.rpc((window.MODS&&MODS.groups.length)?'place_order_v2':'place_order',{p_name:name,p_mobile:mobile,p_instructions:instr,p_type:orderType==='delivery'?'pickup':orderType,p_seats:orderType==='dine_in'?seats:null,p_arrival:$('#fArrive').value,p_items:items,p_method:payMethod}).then(function(r){
     if(r.error||!r.data||!r.data.length){
       btn.disabled=false;paintMethods();
       err.textContent=errText(r.error);
@@ -280,10 +294,10 @@ $('#proof').addEventListener('change',function(){
   if(!f)return;
   if(!/^image\//.test(f.type)||f.size>25*1024*1024){$('#payErr').textContent='Please choose an image (screenshot) under 25 MB.';return}
   $('#payErr').textContent='';
-  BC.compress(f,1400,function(b){
+  BC.compress(f,1200,function(b){
     if(!b){$('#payErr').textContent='That image could not be read. Please try another one.';return}
     proofBlob=b;$('#proofPrev').src=URL.createObjectURL(b);$('#proofPrev').hidden=false;$('#paid').disabled=false;
-  });
+  },0.75,200*1024);
 });
 $('#paid').onclick=function(){
   if(!proofBlob||!info)return;
@@ -303,7 +317,7 @@ $('#paid').onclick=function(){
 
 /* ---------- done ---------- */
 var LABEL={awaiting_payment:'Waiting for payment',awaiting_verification:'Payment under review',pay_at_counter:'Pay at the counter',paid:'Payment confirmed',preparing:'Being prepared',ready:'Ready!',done:'Completed',cancelled:'Cancelled'};
-var MSG={awaiting_payment:'Please complete your payment and attach your screenshot.',awaiting_verification:'Thanks! We’re checking your payment. Keep this reference number.',pay_at_counter:'Please go to the counter, show this reference number and pay. We start preparing your order once payment is received.',paid:'Your payment is confirmed. We’ll start on your order shortly.',preparing:'Your order is being prepared.',ready:'Your order is ready. We’ll call your name!',done:'Thank you for ordering from Coffee Break!',cancelled:'This order was cancelled. Please contact the shop if you have questions.'};
+var MSG={awaiting_payment:'Please complete your payment and attach your screenshot.',awaiting_verification:'Thanks! We’re checking your payment. Keep this reference number.',pay_at_counter:'Please go to the counter, show this reference number and pay. We start preparing your order once payment is received.',paid:'Your payment is confirmed. We’ll start on your order shortly.',preparing:'Your order is being prepared.',ready:'Your order is ready. We’ll call your name!',done:'Thank you for ordering from Mökki Cafe!',cancelled:'This order was cancelled. Please contact the shop if you have questions.'};
 function showDone(s){$('#doneRef').textContent=info.ref;$('#doneAddr').textContent=info.delivery?'Delivering to: '+info.delivery+(info.pinFailed?' (We couldn’t save your map pin, so we may message you to confirm your location.)':''):'';setStatus(s);go(5);clearInterval(pollT);pollT=setInterval(poll,12000);if(s==='pay_at_counter')startCd()}
 function setStatus(s){
   if(s!=='pay_at_counter')stopCd();

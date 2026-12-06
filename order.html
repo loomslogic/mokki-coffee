@@ -3,14 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Order online · Coffee Break</title>
-<link rel="icon" type="image/png" href="lazy-cup-favicon.png">
+<meta name="theme-color" content="#be323d" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c0a0d" media="(prefers-color-scheme: dark)">
+<title>Order online · Mökki Cafe</title>
+<link rel="icon" type="image/png" href="mokki-favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&display=swap">
-<link rel="stylesheet" href="styles.css?v=43">
+<link rel="stylesheet" href="styles.css?v=44">
+<style id="order-v50">.ogrp{margin:12px 0}.olbl{font-weight:600;font-size:.9rem;margin-bottom:6px}.ogrp .opts{display:flex;flex-wrap:wrap;gap:8px}.ogrp .opts button{display:flex;flex-direction:column;align-items:center;gap:1px;padding:9px 12px;min-width:0;flex:0 1 auto}.ogrp .opts button b{font-size:.75rem;opacity:.8}</style>
 </head>
 <body class="orderpage">
 <div class="top slim"><div class="wrap">
-<header><a class="brand" href="index.html"><img src="lazy-cup-logo.png" alt="Coffee Break logo"><span class="logo">Coffee Break</span></a><nav><a href="index.html">Home</a><a href="contact.html">Contact</a></nav></header>
+<header><a class="brand" href="index.html"><img src="mokki-logo.png" alt="Mökki Cafe logo"><span class="logo">Mökki Cafe</span></a><nav><a href="index.html">Home</a><a href="contact.html">Contact</a></nav></header>
 <div class="ohero"><div class="eyebrow">Online order, pickup &amp; delivery</div><h1>Order ahead</h1></div>
 </div></div>
 
@@ -23,7 +26,7 @@
   <div class="shop">
     <nav class="rail" id="rail" aria-label="Categories"></nav>
     <div class="shopmain">
-      <div class="banner" id="banner"><div><b>Fresh coffee, ready when you are</b><span>Order ahead and skip the line</span></div></div>
+      <div class="banner" id="banner"><div><b>From cold drinks to warm food</b><span>Order ahead and skip the line</span></div></div>
       <div id="menuRoot"></div>
     </div>
   </div>
@@ -41,13 +44,16 @@
     <h3 class="qhead">How would you like to receive your order?</h3>
     <div class="optcards" id="typeSeg">
       <button type="button" data-t="pickup" class="on"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><span>Pick up</span></button>
+      <button type="button" data-t="dine_in"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 2-2.5 5-2.5 8h2.5v10"/></svg><span>Dine in</span></button>
       <button type="button" data-t="delivery" hidden><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg><span>Delivery</span></button>
     </div>
+    <div class="hint" id="dineNote"></div>
 
     <div class="card oform">
       <h3>Customer information</h3><span class="hint">Please provide the following details</span>
       <label>Full name *<input id="fName" maxlength="80" placeholder="e.g. Maria Santos" autocomplete="name"></label>
       <label>Mobile number *<input id="fMobile" inputmode="numeric" maxlength="11" placeholder="09XXXXXXXXX" autocomplete="tel"></label>
+      <label id="seatsWrap" hidden>How many seats do you need? *<input id="fSeats" type="number" min="1" max="20" value="2"></label>
       <label id="arriveWrap">Arrival time<select id="fArrive"><option>Within 15 minutes</option><option selected>Within 30 minutes</option><option>Within 1 hour</option><option>Later today</option></select></label>
       <label>Special instructions<textarea id="fNote" maxlength="300" rows="2" placeholder="e.g. Less ice, extra sugar, no straw"></textarea></label>
     </div>
@@ -60,7 +66,7 @@
       </div>
       <label>Street / house no. *<input id="dStreet" maxlength="70" placeholder="e.g. 12 Rizal Blvd." autocomplete="address-line1"></label>
       <label>Barangay *<input id="dBrgy" maxlength="35" placeholder="e.g. Brgy. Poblacion" autocomplete="address-line2"></label>
-      <div class="row2"><label>City / municipality *<input id="dCity" maxlength="35" placeholder="e.g. Dumaguete City" autocomplete="address-level2"></label><label>Postal code *<input id="dPostal" inputmode="numeric" maxlength="4" placeholder="e.g. 6200" autocomplete="postal-code"></label></div>
+      <div class="row2"><label>City / municipality *<input id="dCity" maxlength="35" placeholder="e.g. Dauin" autocomplete="address-level2"></label><label>Postal code *<input id="dPostal" inputmode="numeric" maxlength="4" placeholder="e.g. 6218" autocomplete="postal-code"></label></div>
     </div>
 
     <div class="card oform"><h3>Order summary</h3><span class="hint">Review your order before checkout</span><div id="sumBox"></div></div>
@@ -69,7 +75,7 @@
     <div class="optcards pay" id="paym"></div>
     <div class="hint" id="payNote"></div>
 
-    <label class="chk consent"><input type="checkbox" id="fConsent"><span id="consentTxt">I agree that Coffee Break may use my name and mobile number to process this order.</span></label>
+    <label class="chk consent"><input type="checkbox" id="fConsent"><span id="consentTxt">I agree that Mökki Cafe may use my name and mobile number to process this order.</span></label>
     <div class="err" id="formErr"></div>
     <button type="submit" class="obtn big" id="toPay">Continue to payment →</button>
   </form>
@@ -100,8 +106,9 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.109.0/dist/umd/supabase.min.js"></script>
 <script src="config.js"></script>
 <script src="menu.js?v=17"></script>
-<script src="shop.js?v=19"></script>
-<script src="order.js?v=19"></script>
+<script src="modifiers.js?v=50"></script>
+<script src="shop.js?v=51"></script>
+<script src="order.js?v=52"></script>
 <script>if(!window.__orderLoaded)document.getElementById("notice").innerHTML='<div class="notice warn">order.js did not load. Upload order.js to the same folder as order.html, then reload.<br><small>Details: '+((window.__errs||[]).join(" · ")||"no error reported (the file may be missing or empty)")+'</small></div>'</script>
 <script>setTimeout(function(){var s=document.querySelector(".shop"),n=document.getElementById("notice");if(s&&n&&getComputedStyle(s).display!=="grid")n.innerHTML='<div class="notice warn">The page style file is out of date. Upload the newest styles.css to your repo, then reload in a private tab.</div>'},900)</script>
 </body>
